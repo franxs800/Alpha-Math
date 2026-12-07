@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import AOS from 'aos'
 import { DAYS_OF_WEEK, ROLE_ICONS, ROLE_LABELS } from '../../data/lmsData'
 import { IconX } from '../icons'
 
@@ -17,6 +18,11 @@ export const DashboardShell = ({
   const [mobileMenu, setMobileMenu] = useState(false)
 
   const activeItem = navItems.find((item) => item.id === activeSection)
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => AOS.refreshHard(), 80)
+    return () => window.clearTimeout(timer)
+  }, [activeSection])
 
   return (
     <div className={`portal-shell role-${role}`} data-role={role}>

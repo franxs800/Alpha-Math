@@ -1,14 +1,12 @@
 import React, { useMemo, useState } from 'react'
 import { ALL_LESSONS } from '../../data/lessons'
 import {
-  ATTENDANCE_STATUSES,
   STUDENTS,
   TEACHERS,
   formatDateShortRu,
   formatDuration,
   formatLessons,
   getAttendanceRate,
-  getStudentById,
   getTeacherById,
   todayISO,
 } from '../../data/lmsData'
@@ -385,7 +383,7 @@ const CourseEditor = ({ course, courses, onClose, onSave }) => {
   )
 }
 
-const AdminOverview = ({ courses, homeworks, attendance, onAddCourse, onGoCourses }) => {
+const AdminOverview = ({ courses, homeworks, onAddCourse, onGoCourses }) => {
   const allAssigned = new Set(courses.flatMap((course) => course.lessonIds || []))
   const unassigned = ALL_LESSONS.filter((lesson) => !allAssigned.has(lesson.id))
   const totalStudents = new Set(courses.flatMap((course) => course.studentIds || [])).size
@@ -540,7 +538,6 @@ export const AdminDashboard = ({
 
   const allAssigned = new Set(courses.flatMap((course) => course.lessonIds || []))
   const unassigned = ALL_LESSONS.filter((lesson) => !allAssigned.has(lesson.id))
-  const totalHomeworks = homeworks.length
 
   const navItems = [
     { id: 'overview', label: 'Обзор', icon: '📊' },
@@ -561,7 +558,7 @@ export const AdminDashboard = ({
   const handleSave = (course) => {
     onSaveCourse(course)
     setEditor(null)
-    onToast?.(editor ? 'Курс обновлён' : `Курс «${course.title}» создан`, 'success')
+    onToast?.(editor?.course ? 'Курс обновлён' : `Курс «${course.title}» создан`, 'success')
   }
 
   const handleDelete = (course) => {
@@ -587,7 +584,6 @@ export const AdminDashboard = ({
         <AdminOverview
           courses={courses}
           homeworks={homeworks}
-          attendance={attendance}
           onAddCourse={() => setEditor({ course: null })}
           onGoCourses={() => setActiveSection('courses')}
         />

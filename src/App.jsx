@@ -25,7 +25,12 @@ import {
   todayISO,
 } from './data/lmsData'
 import './index.css'
-import './lms.css'
+import './styles/lms-auth.css'
+import './styles/courses.css'
+import './styles/portal.css'
+import './styles/admin.css'
+import './styles/teacher.css'
+import './styles/student.css'
 
 export default function App() {
   const [activePage, setActivePage] = useState('home')
@@ -238,7 +243,7 @@ export default function App() {
       })
       return {
         ...prev,
-        courses: exists ? courses : [...prev.courses, course],
+        courses: exists ? courses : [...courses, course],
       }
     })
   }
